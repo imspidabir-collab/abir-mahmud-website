@@ -1,0 +1,1479 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Abir Mahmud — এনিমেশন ভিডিও স্টুডিও</title>
+  <meta name="description" content="Abir Mahmud-এর এনিমেশন ভিডিও স্টুডিও। 2D শর্ট ফিল্ম, 3D ক্যারেক্টার, স্টপ-মোশন এবং মোশন গ্রাফিক্স।" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --background: #0f1115;
+      --card: #161920;
+      --foreground: #f4f5f7;
+      --muted-foreground: #9ca3af;
+      --placeholder: #6b7280;
+      --border: #262b36;
+      --primary: #f59e0b;
+      --primary-foreground: #111827;
+      --link: #fbbf24;
+      --success: #34d399;
+    }
+    @media (prefers-color-scheme: light) {
+      :root {
+        --background: #faf9f6;
+        --card: #ffffff;
+        --foreground: #18181b;
+        --muted-foreground: #52525b;
+        --placeholder: #9ca3af;
+        --border: #e4e2dc;
+        --primary: #b45309;
+        --primary-foreground: #ffffff;
+        --link: #b45309;
+        --success: #047857;
+      }
+    }
+  </style>
+
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Hind Siliguri", "Noto Sans Bengali", "Segoe UI", system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Subtle editorial image reveal */
+    .poster-img {
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .video-card:hover .poster-img,
+    .hero-frame:hover .poster-img {
+      transform: scale(1.045);
+    }
+
+    .play-orb {
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease;
+    }
+    .video-card:hover .play-orb,
+    .hero-frame:hover .play-orb {
+      transform: translate(-50%, -50%) scale(1.08);
+    }
+
+    /* Modal entrance */
+    .modal-panel {
+      animation: modalIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes modalIn {
+      from {
+        opacity: 0;
+        transform: translateY(14px) scale(0.985);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* Toast */
+    .toast-enter {
+      animation: toastSlide 0.25s ease forwards;
+    }
+    @keyframes toastSlide {
+      from {
+        opacity: 0;
+        transform: translate(-50%, 10px);
+      }
+      to {
+        opacity: 1;
+        transform: translate(-50%, 0);
+      }
+    }
+
+    /* Hide scrollbar cleanly on mobile filter strip */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Cinema scrubber input styling */
+    input[type="range"].scrubber {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 5px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.28);
+      cursor: pointer;
+    }
+    input[type="range"].scrubber::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 13px;
+      height: 13px;
+      border-radius: 9999px;
+      background: #f59e0b;
+      border: 2px solid #ffffff;
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+    input[type="range"].scrubber::-webkit-slider-thumb:hover {
+      transform: scale(1.2);
+    }
+    input[type="range"].scrubber::-moz-range-thumb {
+      width: 13px;
+      height: 13px;
+      border-radius: 9999px;
+      background: #f59e0b;
+      border: 2px solid #ffffff;
+      cursor: pointer;
+    }
+
+    .poster-scrim {
+      background: linear-gradient(to top, rgba(12, 14, 18, 0.86) 0%, rgba(12, 14, 18, 0.28) 48%, rgba(12, 14, 18, 0.08) 100%);
+    }
+
+    .hero-scrim {
+      background: linear-gradient(to top, rgba(12, 14, 18, 0.82) 0%, rgba(12, 14, 18, 0.18) 52%, transparent 100%);
+    }
+
+    .film-card-shadow {
+      box-shadow: 0 12px 32px -18px rgba(0, 0, 0, 0.28);
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+
+  <!-- Top Navigation -->
+  <header class="sticky top-0 z-40 bg-[var(--background)]/92 backdrop-blur-md border-b border-[var(--border)]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <a href="#top" class="flex items-center gap-2.5 group shrink-0">
+        <img src="assets/abir_avatar.jpg" alt="Abir Mahmud প্রোফাইল ছবি" class="w-10 h-10 rounded-full object-cover object-center shrink-0 border-2 border-[var(--primary)] shadow-sm" />
+        <span class="flex flex-col leading-tight">
+          <span class="font-bold text-base tracking-tight text-[var(--foreground)]">Abir Mahmud</span>
+          <span class="text-xs text-[var(--muted-foreground)]">এনিমেশন স্টুডিও</span>
+        </span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-[var(--muted-foreground)]" aria-label="প্রধান নেভিগেশন">
+        <a href="#videos" class="hover:text-[var(--foreground)] transition-colors">ভিডিও সমূহ</a>
+        <a href="#process" class="hover:text-[var(--foreground)] transition-colors">কাজের প্রক্রিয়া</a>
+        <a href="#services" class="hover:text-[var(--foreground)] transition-colors">সেবাসমূহ</a>
+        <a href="#about" class="hover:text-[var(--foreground)] transition-colors">পরিচিতি</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <a href="#contact" class="hidden sm:inline-flex items-center px-4 py-2 rounded-lg text-sm font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-92 transition-opacity">
+          প্রজেক্ট শুরু করুন
+        </a>
+        <button id="mobileMenuBtn" type="button" class="md:hidden p-2 rounded-lg border border-[var(--border)] text-[var(--foreground)]" aria-label="মেনু খুলুন" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div id="mobileMenu" class="hidden md:hidden border-t border-[var(--border)] bg-[var(--card)] px-4 py-3 space-y-2 text-sm">
+      <a href="#videos" class="block py-2 text-[var(--foreground)] font-medium">ভিডিও সমূহ</a>
+      <a href="#process" class="block py-2 text-[var(--foreground)] font-medium">কাজের প্রক্রিয়া</a>
+      <a href="#services" class="block py-2 text-[var(--foreground)] font-medium">সেবাসমূহ</a>
+      <a href="#about" class="block py-2 text-[var(--foreground)] font-medium">পরিচিতি</a>
+      <a href="#contact" class="block mt-2 text-center py-2.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold">প্রজেক্ট শুরু করুন</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="border-b border-[var(--border)]">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <div class="lg:col-span-5 space-y-6">
+            <p class="text-xs font-semibold uppercase tracking-widest text-[var(--muted-foreground)]">
+              2D · 3D · Stop-Motion · Motion Design
+            </p>
+            <h1 class="text-3xl sm:text-4xl lg:text-[2.85rem] font-extrabold leading-[1.18] tracking-tight text-[var(--foreground)]">
+              গল্প বলার নতুন ভাষা, জীবন্ত এনিমেশনে।
+            </h1>
+            <p class="text-base sm:text-lg leading-relaxed text-[var(--muted-foreground)]">
+              আমি <strong class="text-[var(--foreground)] font-semibold">Abir Mahmud</strong>—শর্ট ফিল্ম, ক্যারেক্টার এনিমেশন ও মোশন গ্রাফিক্সের মাধ্যমে কল্পনাকে প্রাণবন্ত ভিডিওতে রূপান্তর করি। প্রতিটি ফ্রেমে থাকে যত্ন, আলো-ছায়া আর অনুভূতি।
+            </p>
+
+            <div class="flex flex-wrap items-center gap-3 pt-1">
+              <button type="button" id="heroPlayBtn" class="inline-flex items-center gap-2.5 px-5 py-3 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold text-sm hover:opacity-92 transition-opacity cursor-pointer">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <polygon points="6,4 20,12 6,20"></polygon>
+                </svg>
+                শোরিল ২০২৬ দেখুন
+              </button>
+              <a href="#videos" class="inline-flex items-center gap-2 px-5 py-3 rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] font-semibold text-sm hover:opacity-85 transition-opacity">
+                সব ভিডিও ঘুরে দেখুন
+              </a>
+            </div>
+
+            <div class="grid grid-cols-3 gap-4 pt-6 border-t border-[var(--border)]">
+              <div>
+                <div class="text-2xl font-bold tabular-nums text-[var(--foreground)]">৪৫+</div>
+                <div class="text-xs text-[var(--muted-foreground)] mt-0.5">এনিমেশন ভিডিও</div>
+              </div>
+              <div>
+                <div class="text-2xl font-bold tabular-nums text-[var(--foreground)]">২.৭M+</div>
+                <div class="text-xs text-[var(--muted-foreground)] mt-0.5">মোট দর্শক ভিউ</div>
+              </div>
+              <div>
+                <div class="text-2xl font-bold tabular-nums text-[var(--foreground)]">১৮+</div>
+                <div class="text-xs text-[var(--muted-foreground)] mt-0.5">ব্র্যান্ড ও ক্লায়েন্ট</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7">
+            <button type="button" id="heroPosterBtn" class="hero-frame group relative block w-full aspect-video rounded-2xl overflow-hidden border border-[var(--border)] film-card-shadow cursor-pointer text-left focus:outline-none focus:ring-2 focus:ring-[var(--primary)]" aria-label="রাতের নদীর শহর - শোরিল ২০২৬ চালু করুন">
+              <img src="assets/hero_animation_reel.jpg" alt="রাতের নদীর শহর — Abir Mahmud Showreel 2026" class="poster-img w-full h-full object-cover" />
+              <div class="hero-scrim absolute inset-0"></div>
+
+              <span class="play-orb absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-16 h-16 sm:w-20 sm:h-20 rounded-full flex items-center justify-center shadow-lg" style="background: rgba(245, 158, 11, 0.94); color: #111827;">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" style="margin-left: 3px;" aria-hidden="true">
+                  <polygon points="6,4 20,12 6,20"></polygon>
+                </svg>
+              </span>
+
+              <div class="absolute bottom-0 inset-x-0 p-4 sm:p-6 flex items-end justify-between gap-4" style="color: #f9fafb;">
+                <div>
+                  <p class="text-xs font-medium uppercase tracking-wider opacity-85">ফিচার্ড শোরিল · ২০২৬</p>
+                  <p class="text-lg sm:text-xl font-bold mt-0.5">রাতের নদীর শহর — Showreel 2026</p>
+                </div>
+                <span class="px-2.5 py-1 rounded-md text-xs font-semibold tabular-nums shrink-0" style="background: rgba(12, 14, 18, 0.72); color: #f9fafb;">
+                  02:30
+                </span>
+              </div>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Animation Videos Library -->
+    <section id="videos" class="py-14 sm:py-20">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 border-b border-[var(--border)]">
+          <div>
+            <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--foreground)]">এনিমেশন ভিডিও লাইব্রেরি</h2>
+            <p class="text-sm text-[var(--muted-foreground)] mt-1">যেকোনো কার্ডে ক্লিক করে সরাসরি লাইভ এনিমেটেড প্রিভিউ প্লেয়ারে দেখুন।</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" id="savedToggleBtn" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--card)] text-xs font-semibold text-[var(--foreground)] hover:opacity-85 transition-opacity cursor-pointer whitespace-nowrap">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+              </svg>
+              সংরক্ষিত (<span id="savedCount">0</span>)
+            </button>
+            <select id="sortSelect" aria-label="ভিডিও সাজান" class="px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--card)] text-xs font-medium text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]">
+              <option value="featured">ফিচার্ড ক্রমে</option>
+              <option value="popular">সবচেয়ে জনপ্রিয়</option>
+              <option value="newest">সর্বশেষ প্রকাশিত</option>
+              <option value="duration">দৈর্ঘ্য অনুযায়ী</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Category Filters + Search -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 py-5">
+          <div id="categoryTabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 sm:pb-0" role="tablist" aria-label="এনিমেশন বিভাগ">
+            <button type="button" data-cat="all" class="cat-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap cursor-pointer transition-colors">সবগুলো</button>
+            <button type="button" data-cat="2D এনিমেশন" class="cat-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap cursor-pointer transition-colors">2D এনিমেশন</button>
+            <button type="button" data-cat="3D স্টোরি" class="cat-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap cursor-pointer transition-colors">3D স্টোরি</button>
+            <button type="button" data-cat="স্টপ-মোশন" class="cat-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap cursor-pointer transition-colors">স্টপ-মোশন</button>
+            <button type="button" data-cat="মোশন গ্রাফিক্স" class="cat-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap cursor-pointer transition-colors">মোশন গ্রাফিক্স</button>
+          </div>
+
+          <div class="relative w-full sm:w-64 shrink-0">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="absolute left-3 top-1/2 -translate-y-1/2 text-[var(--muted-foreground)] pointer-events-none" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input id="searchInput" type="search" placeholder="ভিডিওর নাম খুঁজুন..." class="w-full pl-9 pr-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--card)] text-sm text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]" />
+          </div>
+        </div>
+
+        <!-- Video Grid -->
+        <div id="videoGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+
+        <div id="emptyState" class="hidden py-16 text-center border border-dashed border-[var(--border)] rounded-2xl bg-[var(--card)]">
+          <p class="text-base font-semibold text-[var(--foreground)]">কোনো ভিডিও পাওয়া যায়নি</p>
+          <p class="text-sm text-[var(--muted-foreground)] mt-1">অন্য বিভাগ বেছে নিন অথবা সার্চ শব্দটি পরিবর্তন করুন।</p>
+          <button type="button" id="resetFiltersBtn" class="mt-4 px-4 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold cursor-pointer">ফিল্টার রিসেট করুন</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Creative Process -->
+    <section id="process" class="py-14 sm:py-20 border-t border-[var(--border)] bg-[var(--card)]/55">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-xl mb-10">
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--foreground)]">যেভাবে একটি এনিমেশন তৈরি হয়</h2>
+          <p class="text-sm sm:text-base text-[var(--muted-foreground)] mt-2">আইডিয়া থেকে চূড়ান্ত ৪কে ভিডিও পর্যন্ত প্রতিটি ধাপে স্বচ্ছ ও পরিকল্পিত কাজ।</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+          <div class="pt-4 border-t-2 border-[var(--primary)]">
+            <span class="text-xs font-bold tabular-nums text-[var(--primary)]">ধাপ ০১</span>
+            <h3 class="text-lg font-bold mt-2 text-[var(--foreground)]">গল্প ও স্ক্রিপ্ট</h3>
+            <p class="text-sm text-[var(--muted-foreground)] mt-1.5 leading-relaxed">মূল বার্তা, দৃশ্যপট, সংলাপ ও ভিডিওর ছন্দ নিয়ে প্রাথমিক স্ক্রিপ্ট তৈরি করা হয়।</p>
+          </div>
+          <div class="pt-4 border-t-2 border-[var(--border)]">
+            <span class="text-xs font-bold tabular-nums text-[var(--muted-foreground)]">ধাপ ০২</span>
+            <h3 class="text-lg font-bold mt-2 text-[var(--foreground)]">স্টোরিবোর্ড ও স্টাইল</h3>
+            <p class="text-sm text-[var(--muted-foreground)] mt-1.5 leading-relaxed">ক্যামেরা অ্যাঙ্গেল, রঙের প্যালেট, ব্যাকগ্রাউন্ড এবং চরিত্রের চূড়ান্ত রূপ নির্ধারণ।</p>
+          </div>
+          <div class="pt-4 border-t-2 border-[var(--border)]">
+            <span class="text-xs font-bold tabular-nums text-[var(--muted-foreground)]">ধাপ ০৩</span>
+            <h3 class="text-lg font-bold mt-2 text-[var(--foreground)]">এনিমেশন ও সাউন্ড</h3>
+            <p class="text-sm text-[var(--muted-foreground)] mt-1.5 leading-relaxed">মসৃণ ফ্রেম-বাই-ফ্রেম মুভমেন্ট, আলো-ছায়া, ভয়েস-ওভার ও আবহ সংগীত সংযোজন।</p>
+          </div>
+          <div class="pt-4 border-t-2 border-[var(--border)]">
+            <span class="text-xs font-bold tabular-nums text-[var(--muted-foreground)]">ধাপ ০৪</span>
+            <h3 class="text-lg font-bold mt-2 text-[var(--foreground)]">চূড়ান্ত ডেলিভারি</h3>
+            <p class="text-sm text-[var(--muted-foreground)] mt-1.5 leading-relaxed">ইউটিউব, ফেসবুক, রিলস ও ব্রডকাস্টের জন্য উপযোগী উচ্চমানের 4K/HD ফাইল হস্তান্তর।</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services" class="py-14 sm:py-20 border-t border-[var(--border)]">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+          <div>
+            <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--foreground)]">সেবাসমূহ</h2>
+            <p class="text-sm sm:text-base text-[var(--muted-foreground)] mt-1">ব্র্যান্ড, ক্রিয়েটর ও শিক্ষামূলক চ্যানেলের জন্য কাস্টম এনিমেশন প্রোডাকশন।</p>
+          </div>
+          <a href="#contact" class="text-sm font-semibold text-[var(--link)] hover:underline whitespace-nowrap">কাস্টম কোটেশন নিন →</a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="p-6 rounded-xl bg-[var(--card)] border border-[var(--border)] flex flex-col justify-between gap-5">
+            <div>
+              <h3 class="text-lg font-bold text-[var(--foreground)]">2D শর্ট ফিল্ম ও স্টোরিটেলিং</h3>
+              <p class="text-sm text-[var(--muted-foreground)] mt-2 leading-relaxed">ইউটিউব গল্প, মিউজিক ভিডিও, ডকুমেন্টারি এনিমেশন এবং আবেগঘন ব্র্যান্ড ফিল্মের সম্পূর্ণ প্রোডাকশন।</p>
+              <ul class="mt-4 space-y-1.5 text-sm text-[var(--foreground)]">
+                <li>• হ্যান্ড-ড্রন ও ভেক্টর ক্যারেক্টার</li>
+                <li>• পেইন্টারলি ব্যাকগ্রাউন্ড আর্ট</li>
+                <li>• কাস্টম সাউন্ড ডিজাইন</li>
+              </ul>
+            </div>
+            <div class="pt-4 border-t border-[var(--border)] flex items-center justify-between text-xs text-[var(--muted-foreground)]">
+              <span>সময়সীমা: ২–৪ সপ্তাহ</span>
+              <button type="button" data-service="2D শর্ট ফিল্ম ও স্টোরিটেলিং" class="pick-service-btn font-semibold text-[var(--link)] hover:underline cursor-pointer">নির্বাচন করুন</button>
+            </div>
+          </div>
+
+          <div class="p-6 rounded-xl bg-[var(--card)] border border-[var(--border)] flex flex-col justify-between gap-5">
+            <div>
+              <h3 class="text-lg font-bold text-[var(--foreground)]">এক্সপ্লেইনার ও মোশন গ্রাফিক্স</h3>
+              <p class="text-sm text-[var(--muted-foreground)] mt-2 leading-relaxed">জটিল বিষয়কে সহজ ও আকর্ষণীয়ভাবে উপস্থাপনের জন্য আধুনিক মোশন গ্রাফিক্স ও ইনফোগ্রাফিক ভিডিও।</p>
+              <ul class="mt-4 space-y-1.5 text-sm text-[var(--foreground)]">
+                <li>• অ্যাপ ও প্রোডাক্ট লঞ্চ ভিডিও</li>
+                <li>• লোগো ইন্ট্রো ও টাইটেল কার্ড</li>
+                <li>• বাংলা ও ইংরেজি ভয়েস-ওভার সিঙ্ক</li>
+              </ul>
+            </div>
+            <div class="pt-4 border-t border-[var(--border)] flex items-center justify-between text-xs text-[var(--muted-foreground)]">
+              <span>সময়সীমা: ১–২ সপ্তাহ</span>
+              <button type="button" data-service="এক্সপ্লেইনার ও মোশন গ্রাফিক্স" class="pick-service-btn font-semibold text-[var(--link)] hover:underline cursor-pointer">নির্বাচন করুন</button>
+            </div>
+          </div>
+
+          <div class="p-6 rounded-xl bg-[var(--card)] border border-[var(--border)] flex flex-col justify-between gap-5">
+            <div>
+              <h3 class="text-lg font-bold text-[var(--foreground)]">3D ক্যারেক্টার ও শর্ট রিলস</h3>
+              <p class="text-sm text-[var(--muted-foreground)] mt-2 leading-relaxed">সোশ্যাল মিডিয়া, বিজ্ঞাপন ও প্রোডাক্ট শোকেসের জন্য স্টাইলাইজড 3D এনিমেশন ও লুপ ভিডিও।</p>
+              <ul class="mt-4 space-y-1.5 text-sm text-[var(--foreground)]">
+                <li>• 3D মডেলিং ও লাইটিং</li>
+                <li>• স্টপ-মোশন স্টাইল টেক্সচার</li>
+                <li>• Reels / Shorts ভার্টিক্যাল কাট</li>
+              </ul>
+            </div>
+            <div class="pt-4 border-t border-[var(--border)] flex items-center justify-between text-xs text-[var(--muted-foreground)]">
+              <span>সময়সীমা: ২–৩ সপ্তাহ</span>
+              <button type="button" data-service="3D ক্যারেক্টার ও শর্ট রিলস" class="pick-service-btn font-semibold text-[var(--link)] hover:underline cursor-pointer">নির্বাচন করুন</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Creator -->
+    <section id="about" class="py-14 sm:py-20 border-t border-[var(--border)] bg-[var(--card)]/55">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <div class="lg:col-span-5">
+            <div class="max-w-sm mx-auto lg:mx-0">
+              <div class="relative rounded-2xl overflow-hidden border border-[var(--border)] aspect-square film-card-shadow">
+                <img src="assets/abir_portrait.jpg" alt="Abir Mahmud — এনিমেটর ও ভিজ্যুয়াল স্টোরিটেলার" class="w-full h-full object-cover object-center" />
+                <div class="absolute bottom-0 inset-x-0 px-4 py-3" style="background: linear-gradient(to top, rgba(12,14,18,0.82), transparent); color: #f9fafb;">
+                  <p class="text-sm font-bold leading-tight">Abir Mahmud</p>
+                  <p class="text-xs opacity-85">এনিমেটর ও ভিজ্যুয়াল স্টোরিটেলার</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="lg:col-span-7 space-y-5">
+            <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--foreground)]">Abir Mahmud সম্পর্কে</h2>
+            <p class="text-sm sm:text-base leading-relaxed text-[var(--muted-foreground)]">
+              ঢাকা-ভিত্তিক স্বাধীন এনিমেটর ও ভিজ্যুয়াল স্টোরিটেলার। বাংলার চেনা পরিবেশ—বৃষ্টির রাত, কাগজের নৌকা, নদীর পাড় আর কল্পনার জগত—এসবকে আধুনিক 2D ও 3D এনিমেশনের মাধ্যমে দর্শকের সামনে তুলে ধরাই আমার মূল লক্ষ্য।
+            </p>
+            <p class="text-sm sm:text-base leading-relaxed text-[var(--muted-foreground)]">
+              ব্যক্তিগত শর্ট ফিল্মের পাশাপাশি দেশি-বিদেশি ক্রিয়েটর, স্টার্টআপ ও শিক্ষামূলক প্ল্যাটফর্মের জন্য নিয়মিত প্রিমিয়াম এনিমেশন ভিডিও তৈরি করি।
+            </p>
+            <div class="pt-2">
+              <p class="text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)] mb-2.5">ব্যবহৃত সফটওয়্যার ও টুলস</p>
+              <div class="flex flex-wrap gap-2">
+                <span class="px-3 py-1 rounded-md border border-[var(--border)] bg-[var(--background)] text-xs font-medium text-[var(--foreground)]">After Effects</span>
+                <span class="px-3 py-1 rounded-md border border-[var(--border)] bg-[var(--background)] text-xs font-medium text-[var(--foreground)]">Blender 3D</span>
+                <span class="px-3 py-1 rounded-md border border-[var(--border)] bg-[var(--background)] text-xs font-medium text-[var(--foreground)]">Toon Boom Harmony</span>
+                <span class="px-3 py-1 rounded-md border border-[var(--border)] bg-[var(--background)] text-xs font-medium text-[var(--foreground)]">Procreate Dreams</span>
+                <span class="px-3 py-1 rounded-md border border-[var(--border)] bg-[var(--background)] text-xs font-medium text-[var(--foreground)]">DaVinci Resolve</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact & Project Inquiry -->
+    <section id="contact" class="py-14 sm:py-20 border-t border-[var(--border)]">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
+          <div class="lg:col-span-5 space-y-5">
+            <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--foreground)]">নতুন ভিডিও প্রজেক্টের জন্য যোগাযোগ</h2>
+            <p class="text-sm sm:text-base text-[var(--muted-foreground)] leading-relaxed">
+              আপনার আইডিয়া, গল্প বা ব্র্যান্ডের জন্য একটি মনে রাখার মতো এনিমেশন ভিডিও তৈরি করতে চান? সংক্ষেপে জানান—২৪ ঘণ্টার মধ্যে উত্তর পাবেন।
+            </p>
+            <div class="space-y-3 pt-2 text-sm">
+              <div class="flex items-center gap-3 text-[var(--foreground)]">
+                <span class="w-8 h-8 rounded-lg bg-[var(--card)] border border-[var(--border)] flex items-center justify-center shrink-0">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                    <polyline points="22,6 12,13 2,6"></polyline>
+                  </svg>
+                </span>
+                <span>hello@abirmahmud.studio</span>
+              </div>
+              <div class="flex items-center gap-3 text-[var(--foreground)]">
+                <span class="w-8 h-8 rounded-lg bg-[var(--card)] border border-[var(--border)] flex items-center justify-center shrink-0">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                    <circle cx="12" cy="10" r="3"></circle>
+                  </svg>
+                </span>
+                <span>ঢাকা, বাংলাদেশ (বিশ্বব্যাপী রিমোট কাজ)</span>
+              </div>
+            </div>
+            <div id="recentInquiryBox" class="hidden p-4 rounded-xl border border-[var(--border)] bg-[var(--card)] text-xs space-y-1">
+              <p class="font-semibold text-[var(--success)]">✓ আপনার সর্বশেষ মেসেজটি সংরক্ষিত হয়েছে</p>
+              <p id="recentInquiryText" class="text-[var(--muted-foreground)]"></p>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7">
+            <form id="contactForm" class="p-6 sm:p-7 rounded-2xl bg-[var(--card)] border border-[var(--border)] space-y-4">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="senderName" class="block text-xs font-semibold text-[var(--foreground)] mb-1.5">আপনার নাম</label>
+                  <input id="senderName" type="text" required placeholder="যেমন: তানভীর আহমেদ" class="w-full px-3.5 py-2.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-sm text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]" />
+                </div>
+                <div>
+                  <label for="senderEmail" class="block text-xs font-semibold text-[var(--foreground)] mb-1.5">ইমেইল</label>
+                  <input id="senderEmail" type="email" required placeholder="name@example.com" class="w-full px-3.5 py-2.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-sm text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]" />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="serviceType" class="block text-xs font-semibold text-[var(--foreground)] mb-1.5">ভিডিওর ধরন</label>
+                  <select id="serviceType" class="w-full px-3.5 py-2.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-sm text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]">
+                    <option value="2D শর্ট ফিল্ম ও স্টোরিটেলিং">2D শর্ট ফিল্ম ও স্টোরিটেলিং</option>
+                    <option value="এক্সপ্লেইনার ও মোশন গ্রাফিক্স">এক্সপ্লেইনার ও মোশন গ্রাফিক্স</option>
+                    <option value="3D ক্যারেক্টার ও শর্ট রিলস">3D ক্যারেক্টার ও শর্ট রিলস</option>
+                    <option value="স্টপ-মোশন স্টাইল ভিডিও">স্টপ-মোশন স্টাইল ভিডিও</option>
+                    <option value="অন্যান্য / কোলাবোরেশন">অন্যান্য / কোলাবোরেশন</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="budgetRange" class="block text-xs font-semibold text-[var(--foreground)] mb-1.5">আনুমানিক বাজেট</label>
+                  <select id="budgetRange" class="w-full px-3.5 py-2.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-sm text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]">
+                    <option value="৳১৫,০০০ – ৳৩০,০০০">৳১৫,০০০ – ৳৩০,০০০</option>
+                    <option value="৳৩০,০০০ – ৳৭৫,০০০">৳৩০,০০০ – ৳৭৫,০০০</option>
+                    <option value="৳৭৫,০০০+">৳৭৫,০০০+</option>
+                    <option value="আলোচনা সাপেক্ষে">আলোচনা সাপেক্ষে</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label for="projectMsg" class="block text-xs font-semibold text-[var(--foreground)] mb-1.5">প্রজেক্টের বিবরণ</label>
+                <textarea id="projectMsg" rows="4" required placeholder="ভিডিওর দৈর্ঘ্য, গল্পের ধারণা ও সম্ভাব্য ডেডলাইন সংক্ষেপে লিখুন..." class="w-full px-3.5 py-2.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-sm text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)] resize-y"></textarea>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+                <span class="text-xs text-[var(--muted-foreground)]">এটি একটি ডেমো প্রিভিউ ফর্ম—ডাটা ব্রাউজারেই সংরক্ষিত হবে।</span>
+                <button type="submit" class="px-6 py-2.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-sm font-semibold hover:opacity-92 transition-opacity cursor-pointer">
+                  বার্তা পাঠান
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-[var(--border)] py-8 bg-[var(--card)]/40">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[var(--muted-foreground)]">
+      <div class="flex items-center gap-2.5">
+        <img src="assets/abir_avatar.jpg" alt="Abir Mahmud" class="w-6 h-6 rounded-full object-cover border border-[var(--border)] shrink-0" />
+        <span class="font-bold text-[var(--foreground)]">Abir Mahmud</span>
+        <span>• © 2026 সর্বস্বত্ব সংরক্ষিত</span>
+      </div>
+      <div class="flex items-center gap-5">
+        <a href="#videos" class="hover:text-[var(--foreground)]">ভিডিও</a>
+        <a href="#services" class="hover:text-[var(--foreground)]">সেবা</a>
+        <a href="#contact" class="hover:text-[var(--foreground)]">যোগাযোগ</a>
+        <a href="#top" class="hover:text-[var(--foreground)]">উপরে যান ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactive Animation Video Theater Modal -->
+  <div id="playerModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div id="modalBackdrop" class="absolute inset-0 backdrop-blur-sm" style="background: rgba(8, 10, 14, 0.84);"></div>
+
+    <div class="modal-panel relative w-full max-w-4xl max-h-[92vh] overflow-y-auto rounded-2xl bg-[var(--card)] border border-[var(--border)] shadow-2xl">
+      <!-- Stage -->
+      <div class="relative aspect-video w-full overflow-hidden" style="background: #0c0e12;">
+        <canvas id="animCanvas" class="w-full h-full block"></canvas>
+
+        <!-- Top overlay bar -->
+        <div class="absolute top-0 inset-x-0 p-3 sm:p-4 flex items-center justify-between gap-2" style="background: linear-gradient(to bottom, rgba(8,10,14,0.72), transparent);">
+          <span id="modalBadge" class="px-2.5 py-1 rounded-md text-xs font-semibold" style="background: rgba(245, 158, 11, 0.92); color: #111827;">2D এনিমেশন</span>
+          <button type="button" id="closeModalBtn" class="w-9 h-9 rounded-full flex items-center justify-center cursor-pointer transition-opacity hover:opacity-85" style="background: rgba(12, 14, 18, 0.72); color: #f9fafb;" aria-label="প্লেয়ার বন্ধ করুন">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Bottom Player Controls -->
+        <div class="absolute bottom-0 inset-x-0 p-3 sm:p-4 space-y-2" style="background: linear-gradient(to top, rgba(8,10,14,0.88), rgba(8,10,14,0.38), transparent); color: #f9fafb;">
+          <input id="scrubber" type="range" min="0" max="100" step="0.1" value="0" aria-label="ভিডিও টাইমলাইন" class="scrubber w-full" />
+          <div class="flex items-center justify-between gap-3 text-xs">
+            <div class="flex items-center gap-2 sm:gap-3">
+              <button type="button" id="playPauseBtn" class="w-8 h-8 rounded-full flex items-center justify-center cursor-pointer" style="background: #f59e0b; color: #111827;" aria-label="চালান বা থামান">
+                <svg id="playIcon" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="margin-left: 1px;">
+                  <polygon points="6,4 20,12 6,20"></polygon>
+                </svg>
+                <svg id="pauseIcon" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" class="hidden">
+                  <rect x="6" y="4" width="4" height="16"></rect>
+                  <rect x="14" y="4" width="4" height="16"></rect>
+                </svg>
+              </button>
+              <span id="timeDisplay" class="tabular-nums font-medium">00:00 / 02:30</span>
+              <span class="hidden sm:inline opacity-75">· লাইভ এনিমেটেড প্রিভিউ</span>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <button type="button" id="audioToggleBtn" class="px-2.5 py-1 rounded-md cursor-pointer font-medium" style="background: rgba(255,255,255,0.16); color: #f9fafb;" aria-label="অডিও চালু বা বন্ধ">
+                🔇 সাউন্ড অফ
+              </button>
+              <select id="speedSelect" aria-label="প্লেব্যাক স্পিড" class="px-2 py-1 rounded-md text-xs font-medium cursor-pointer" style="background: rgba(255,255,255,0.16); color: #f9fafb; border: none;">
+                <option value="0.5" style="color:#111827">0.5×</option>
+                <option value="1" selected style="color:#111827">1×</option>
+                <option value="1.5" style="color:#111827">1.5×</option>
+                <option value="2" style="color:#111827">2×</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Film Details -->
+      <div class="p-5 sm:p-6 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+          <div class="space-y-1">
+            <h3 id="modalTitle" class="text-xl font-bold text-[var(--foreground)]"></h3>
+            <p id="modalMeta" class="text-xs text-[var(--muted-foreground)]"></p>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button type="button" id="modalLikeBtn" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[var(--border)] text-xs font-semibold text-[var(--foreground)] cursor-pointer hover:opacity-85"></button>
+            <button type="button" id="modalSaveBtn" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[var(--border)] text-xs font-semibold text-[var(--foreground)] cursor-pointer hover:opacity-85"></button>
+            <button type="button" id="modalShareBtn" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[var(--border)] text-xs font-semibold text-[var(--foreground)] cursor-pointer hover:opacity-85">শেয়ার</button>
+          </div>
+        </div>
+
+        <p id="modalDesc" class="text-sm leading-relaxed text-[var(--muted-foreground)]"></p>
+
+        <div class="pt-4 border-t border-[var(--border)] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div id="modalTools" class="flex flex-wrap items-center gap-2"></div>
+          <button type="button" id="nextVideoBtn" class="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--link)] hover:underline cursor-pointer shrink-0">
+            পরবর্তী ভিডিও →
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] px-4 py-2.5 rounded-lg text-xs font-semibold shadow-lg" style="background: #18181b; color: #fafafa;"></div>
+
+  <script>
+    const VIDEOS = [
+      {
+        id: "river-city",
+        title: "রাতের নদীর শহর (Showreel 2026)",
+        category: "2D এনিমেশন",
+        durationSec: 150,
+        durationLabel: "02:30",
+        views: 420000,
+        viewsLabel: "420K ভিউ",
+        year: "২০২৬",
+        featuredOrder: 1,
+        dateSort: 6,
+        poster: "assets/hero_animation_reel.jpg",
+        shortDesc: "হাতে লণ্ঠন নিয়ে কুয়াশাচ্ছন্ন নদীর শহর দেখার এক ভ্রমণগল্প—Abir Mahmud-এর ২০২৬ সালের সেরা শোরিল।",
+        fullDesc: "এই শোরিলে গত এক বছরের বাছাইকৃত 2D ও 3D হাইব্রিড এনিমেশন শট, ক্যারেক্টার অ্যাক্টিং, অ্যাটমস্ফিয়ারিক লাইটিং এবং ব্যাকগ্রাউন্ড পেইন্টিং একসাথে তুলে ধরা হয়েছে। প্রতিটি দৃশ্যই গল্প ও আবহ সংগীতের ছন্দে সাজানো।",
+        tools: ["After Effects", "Procreate Dreams", "Blender", "DaVinci Resolve"],
+        scene: "lantern",
+        baseFreq: 196
+      },
+      {
+        id: "dhaka-rain",
+        title: "বৃষ্টির রাতে পুরান ঢাকা",
+        category: "2D এনিমেশন",
+        durationSec: 225,
+        durationLabel: "03:45",
+        views: 680000,
+        viewsLabel: "680K ভিউ",
+        year: "২০২৬",
+        featuredOrder: 2,
+        dateSort: 5,
+        poster: "assets/dhaka_rain_night.jpg",
+        shortDesc: "ভেজা পিচঢালা রাস্তা, রিকশার আলো, চায়ের দোকানের ধোঁয়া আর শ্রাবণের ঝুম বৃষ্টির নস্টালজিক গল্প।",
+        fullDesc: "পুরান ঢাকার এক বর্ষাসন্ধ্যাকে কেন্দ্র করে নির্মিত হ্যান্ড-পেইন্টেড 2D শর্ট ফিল্ম। রাস্তার পানিতে আলোর প্রতিফলন, বৃষ্টির ফোঁটা আর উষ্ণ চায়ের আড্ডাকে ফ্রেম-বাই-ফ্রেম যত্নে ফুটিয়ে তোলা হয়েছে।",
+        tools: ["Toon Boom Harmony", "Photoshop", "After Effects"],
+        scene: "rain",
+        baseFreq: 174.61
+      },
+      {
+        id: "paper-boat",
+        title: "কাগজের নৌকা ও সূর্যোদয়",
+        category: "স্টপ-মোশন",
+        durationSec: 135,
+        durationLabel: "02:15",
+        views: 310000,
+        viewsLabel: "310K ভিউ",
+        year: "২০২৫",
+        featuredOrder: 3,
+        dateSort: 4,
+        poster: "assets/paper_boat_sunrise.jpg",
+        shortDesc: "শৈশবের স্মৃতিমাখা এক ছোট্ট কাগজের নৌকার নীল সমুদ্র পেরোনোর স্বপ্নময় যাত্রা।",
+        fullDesc: "হাতে তৈরি কাগজ ও তুলোর টেক্সচার অনুকরণ করে স্টপ-মোশন স্টাইলে নির্মিত এই শর্ট ফিল্মটি। নরম সূর্যোদয়ের আলো আর ঢেউয়ের ছন্দে ছোটদের ও বড়দের সবার মনে প্রশান্তি আনে।",
+        tools: ["Blender 3D", "Substance Painter", "After Effects"],
+        scene: "ocean",
+        baseFreq: 220
+      },
+      {
+        id: "desert-caravan",
+        title: "মরুর কাফেলা",
+        category: "2D এনিমেশন",
+        durationSec: 250,
+        durationLabel: "04:10",
+        views: 540000,
+        viewsLabel: "540K ভিউ",
+        year: "২০২৫",
+        featuredOrder: 4,
+        dateSort: 3,
+        poster: "assets/desert_caravan.jpg",
+        shortDesc: "ভোরের সোনালি বালিয়াড়ি ও দীর্ঘ ছায়ার ভেতর দিয়ে এগিয়ে চলা এক শান্ত কাফেলার দৃশ্যকাব্য।",
+        fullDesc: "মিনিমালিস্টিক ম্যাট পেইন্টিং ও সোনালি-নীল রঙের বৈপরীত্যে তৈরি এই এনিমেশনটি ধৈর্য, যাত্রা ও আশা নিয়ে একটি সংলাপবিহীন গল্প বলে।",
+        tools: ["Procreate", "After Effects", "Audition"],
+        scene: "desert",
+        baseFreq: 164.81
+      },
+      {
+        id: "clockwork-owl",
+        title: "ঘড়ির পেঁচা",
+        category: "3D স্টোরি",
+        durationSec: 185,
+        durationLabel: "03:05",
+        views: 495000,
+        viewsLabel: "495K ভিউ",
+        year: "২০২৬",
+        featuredOrder: 5,
+        dateSort: 6,
+        poster: "assets/clockwork_owl.jpg",
+        shortDesc: "পুরোনো চিলেকোঠার রোদ্দুরে পিতল ও কাঠের তৈরি এক ছোট্ট পেঁচার জেগে ওঠার রূপকথা।",
+        fullDesc: "Blender-এ নির্মিত স্টাইলাইজড 3D ক্যারেক্টার শর্ট। ঘড়ির কাঁটা, কাঠের টেক্সচার, বাতাসে ভাসমান ধুলিকণা আর উষ্ণ জানালার আলোয় গড়ে উঠেছে এক মায়াবী কর্মশালা।",
+        tools: ["Blender 3D", "Cycles", "DaVinci Resolve"],
+        scene: "gears",
+        baseFreq: 246.94
+      },
+      {
+        id: "kinetic-motion",
+        title: "ছন্দময় আকার ও গতি",
+        category: "মোশন গ্রাফিক্স",
+        durationSec: 100,
+        durationLabel: "01:40",
+        views: 260000,
+        viewsLabel: "260K ভিউ",
+        year: "২০২৫",
+        featuredOrder: 6,
+        dateSort: 2,
+        poster: "assets/kinetic_motion.jpg",
+        shortDesc: "টেরাকোটা গোলক, কাঁচের খিলান ও রেশমি ফিতার ছন্দময় কাইনেটিক মোশন গ্রাফিক্স।",
+        fullDesc: "আধুনিক ব্র্যান্ড আইডেন্টিটি ও প্রোডাক্ট লঞ্চের জন্য তৈরি 3D মোশন স্টাডি। প্রতিটি আকারের গতি, ভারসাম্য ও নরম আলো ডিজাইনটিকে করে তুলেছে পরিশীলিত ও প্রাণবন্ত।",
+        tools: ["Cinema 4D", "Blender", "After Effects"],
+        scene: "kinetic",
+        baseFreq: 261.63
+      }
+    ];
+
+    // State
+    let activeCategory = "all";
+    let showSavedOnly = false;
+    let searchQuery = "";
+    let sortMode = "featured";
+    let likedIds = new Set(JSON.parse(localStorage.getItem("abir_liked_videos") || "[]"));
+    let savedIds = new Set(JSON.parse(localStorage.getItem("abir_saved_videos") || "[]"));
+
+    // Player State
+    let currentVideo = null;
+    let isPlaying = false;
+    let currentTimeSec = 0;
+    let playbackSpeed = 1;
+    let rafId = null;
+    let lastFrameMs = 0;
+    let posterImageObj = new Image();
+    let audioCtx = null;
+    let audioNodes = null;
+    let soundOn = false;
+
+    const gridEl = document.getElementById("videoGrid");
+    const emptyStateEl = document.getElementById("emptyState");
+    const savedCountEl = document.getElementById("savedCount");
+    const savedToggleBtn = document.getElementById("savedToggleBtn");
+    const searchInput = document.getElementById("searchInput");
+    const sortSelect = document.getElementById("sortSelect");
+    const toastEl = document.getElementById("toast");
+
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.remove("hidden", "toast-enter");
+      void toastEl.offsetWidth;
+      toastEl.classList.add("toast-enter");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toastEl.classList.add("hidden");
+      }, 2400);
+    }
+
+    function persistSets() {
+      localStorage.setItem("abir_liked_videos", JSON.stringify([...likedIds]));
+      localStorage.setItem("abir_saved_videos", JSON.stringify([...savedIds]));
+      savedCountEl.textContent = savedIds.size;
+    }
+
+    function formatTime(sec) {
+      const s = Math.max(0, Math.floor(sec));
+      const m = Math.floor(s / 60);
+      const r = s % 60;
+      return `${String(m).padStart(2, "0")}:${String(r).padStart(2, "0")}`;
+    }
+
+    function updateCategoryButtonStyles() {
+      document.querySelectorAll(".cat-btn").forEach((btn) => {
+        const isActive = btn.dataset.cat === activeCategory;
+        if (isActive) {
+          btn.style.background = "var(--primary)";
+          btn.style.color = "var(--primary-foreground)";
+          btn.style.border = "1px solid var(--primary)";
+        } else {
+          btn.style.background = "var(--card)";
+          btn.style.color = "var(--foreground)";
+          btn.style.border = "1px solid var(--border)";
+        }
+      });
+
+      if (showSavedOnly) {
+        savedToggleBtn.style.background = "var(--primary)";
+        savedToggleBtn.style.color = "var(--primary-foreground)";
+        savedToggleBtn.style.borderColor = "var(--primary)";
+      } else {
+        savedToggleBtn.style.background = "var(--card)";
+        savedToggleBtn.style.color = "var(--foreground)";
+        savedToggleBtn.style.borderColor = "var(--border)";
+      }
+    }
+
+    function getFilteredVideos() {
+      let list = VIDEOS.filter((v) => {
+        if (showSavedOnly && !savedIds.has(v.id)) return false;
+        if (activeCategory !== "all" && v.category !== activeCategory) return false;
+        if (searchQuery) {
+          const q = searchQuery.toLowerCase();
+          return (
+            v.title.toLowerCase().includes(q) ||
+            v.category.toLowerCase().includes(q) ||
+            v.shortDesc.toLowerCase().includes(q)
+          );
+        }
+        return true;
+      });
+
+      if (sortMode === "popular") list.sort((a, b) => b.views - a.views);
+      else if (sortMode === "newest") list.sort((a, b) => b.dateSort - a.dateSort);
+      else if (sortMode === "duration") list.sort((a, b) => b.durationSec - a.durationSec);
+      else list.sort((a, b) => a.featuredOrder - b.featuredOrder);
+
+      return list;
+    }
+
+    function renderVideos() {
+      updateCategoryButtonStyles();
+      savedCountEl.textContent = savedIds.size;
+      const list = getFilteredVideos();
+
+      if (list.length === 0) {
+        gridEl.innerHTML = "";
+        emptyStateEl.classList.remove("hidden");
+        return;
+      }
+      emptyStateEl.classList.add("hidden");
+
+      gridEl.innerHTML = list.map((v) => {
+        const isLiked = likedIds.has(v.id);
+        const isSaved = savedIds.has(v.id);
+        return `
+          <article class="video-card group rounded-xl overflow-hidden bg-[var(--card)] border border-[var(--border)] flex flex-col film-card-shadow">
+            <button type="button" data-play-id="${v.id}" class="open-video-btn relative block w-full aspect-video overflow-hidden cursor-pointer text-left focus:outline-none focus:ring-2 focus:ring-[var(--primary)]" aria-label="${v.title} ভিডিও চালান">
+              <img src="${v.poster}" alt="${v.title}" class="poster-img w-full h-full object-cover" loading="lazy" />
+              <div class="poster-scrim absolute inset-0"></div>
+
+              <span class="play-orb absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-12 h-12 rounded-full flex items-center justify-center shadow-md" style="background: rgba(245, 158, 11, 0.94); color: #111827;">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" style="margin-left: 2px;" aria-hidden="true">
+                  <polygon points="6,4 20,12 6,20"></polygon>
+                </svg>
+              </span>
+
+              <span class="absolute bottom-2.5 right-2.5 px-2 py-0.5 rounded text-xs font-semibold tabular-nums" style="background: rgba(12,14,18,0.78); color: #f9fafb;">
+                ${v.durationLabel}
+              </span>
+              <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded text-xs font-medium" style="background: rgba(12,14,18,0.68); color: #f9fafb;">
+                ${v.category}
+              </span>
+            </button>
+
+            <div class="p-4 flex flex-col flex-1 gap-3">
+              <div class="space-y-1 flex-1">
+                <h3 class="text-base font-bold leading-snug text-[var(--foreground)]">
+                  <button type="button" data-play-id="${v.id}" class="open-video-btn text-left hover:underline cursor-pointer">${v.title}</button>
+                </h3>
+                <p class="text-xs leading-relaxed text-[var(--muted-foreground)]">${v.shortDesc}</p>
+              </div>
+
+              <div class="pt-3 border-t border-[var(--border)] flex items-center justify-between gap-2 text-xs text-[var(--muted-foreground)]">
+                <span class="tabular-nums">${v.viewsLabel} · ${v.year}</span>
+                <div class="flex items-center gap-1.5">
+                  <button type="button" data-like-id="${v.id}" class="card-like-btn px-2 py-1 rounded-md border border-[var(--border)] cursor-pointer transition-colors" style="${isLiked ? 'color:#ef4444;border-color:#ef4444;' : ''}" aria-label="পছন্দ করুন">
+                    ${isLiked ? '♥' : '♡'}
+                  </button>
+                  <button type="button" data-save-id="${v.id}" class="card-save-btn px-2 py-1 rounded-md border border-[var(--border)] cursor-pointer transition-colors" style="${isSaved ? 'background:var(--primary);color:var(--primary-foreground);border-color:var(--primary);' : ''}" aria-label="সংরক্ষণ করুন">
+                    ${isSaved ? '✓ সেভড' : 'সেভ'}
+                  </button>
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    // Event Delegation for Video Grid
+    gridEl.addEventListener("click", (e) => {
+      const playBtn = e.target.closest(".open-video-btn");
+      if (playBtn) {
+        openPlayer(playBtn.dataset.playId);
+        return;
+      }
+      const likeBtn = e.target.closest(".card-like-btn");
+      if (likeBtn) {
+        const id = likeBtn.dataset.likeId;
+        if (likedIds.has(id)) likedIds.delete(id);
+        else { likedIds.add(id); showToast("ভিডিওটি পছন্দের তালিকায় যোগ হয়েছে"); }
+        persistSets();
+        renderVideos();
+        return;
+      }
+      const saveBtn = e.target.closest(".card-save-btn");
+      if (saveBtn) {
+        const id = saveBtn.dataset.saveId;
+        if (savedIds.has(id)) { savedIds.delete(id); showToast("সংরক্ষিত তালিকা থেকে সরানো হয়েছে"); }
+        else { savedIds.add(id); showToast("ভিডিওটি সংরক্ষণ করা হয়েছে"); }
+        persistSets();
+        renderVideos();
+      }
+    });
+
+    // Category tabs
+    document.getElementById("categoryTabs").addEventListener("click", (e) => {
+      const btn = e.target.closest(".cat-btn");
+      if (!btn) return;
+      activeCategory = btn.dataset.cat;
+      showSavedOnly = false;
+      renderVideos();
+    });
+
+    savedToggleBtn.addEventListener("click", () => {
+      showSavedOnly = !showSavedOnly;
+      renderVideos();
+    });
+
+    searchInput.addEventListener("input", (e) => {
+      searchQuery = e.target.value.trim();
+      renderVideos();
+    });
+
+    sortSelect.addEventListener("change", (e) => {
+      sortMode = e.target.value;
+      renderVideos();
+    });
+
+    document.getElementById("resetFiltersBtn").addEventListener("click", () => {
+      activeCategory = "all";
+      showSavedOnly = false;
+      searchQuery = "";
+      searchInput.value = "";
+      sortMode = "featured";
+      sortSelect.value = "featured";
+      renderVideos();
+    });
+
+    // Mobile Menu
+    const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+    const mobileMenu = document.getElementById("mobileMenu");
+    mobileMenuBtn.addEventListener("click", () => {
+      const isHidden = mobileMenu.classList.toggle("hidden");
+      mobileMenuBtn.setAttribute("aria-expanded", String(!isHidden));
+    });
+    mobileMenu.querySelectorAll("a").forEach((a) => {
+      a.addEventListener("click", () => {
+        mobileMenu.classList.add("hidden");
+        mobileMenuBtn.setAttribute("aria-expanded", "false");
+      });
+    });
+
+    // Pick service from cards
+    document.querySelectorAll(".pick-service-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.getElementById("serviceType").value = btn.dataset.service;
+        document.getElementById("contact").scrollIntoView({ behavior: "smooth" });
+        showToast(`"${btn.dataset.service}" নির্বাচন করা হয়েছে`);
+      });
+    });
+
+    // Contact form
+    const contactForm = document.getElementById("contactForm");
+    const recentInquiryBox = document.getElementById("recentInquiryBox");
+    const recentInquiryText = document.getElementById("recentInquiryText");
+
+    function loadRecentInquiry() {
+      const saved = JSON.parse(localStorage.getItem("abir_last_inquiry") || "null");
+      if (saved) {
+        recentInquiryBox.classList.remove("hidden");
+        recentInquiryText.textContent = `${saved.name} (${saved.service}, ${saved.budget}) — "${saved.message.slice(0, 70)}${saved.message.length > 70 ? '...' : ''}"`;
+      }
+    }
+    loadRecentInquiry();
+
+    contactForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const data = {
+        name: document.getElementById("senderName").value.trim(),
+        email: document.getElementById("senderEmail").value.trim(),
+        service: document.getElementById("serviceType").value,
+        budget: document.getElementById("budgetRange").value,
+        message: document.getElementById("projectMsg").value.trim(),
+        time: new Date().toISOString()
+      };
+      localStorage.setItem("abir_last_inquiry", JSON.stringify(data));
+      loadRecentInquiry();
+      contactForm.reset();
+      showToast("ধন্যবাদ! আপনার বার্তাটি সফলভাবে সংরক্ষিত হয়েছে।");
+    });
+
+    // ---- Interactive Real-Time Animation Canvas Player ----
+    const playerModal = document.getElementById("playerModal");
+    const canvas = document.getElementById("animCanvas");
+    const ctx = canvas.getContext("2d");
+    const scrubber = document.getElementById("scrubber");
+    const playPauseBtn = document.getElementById("playPauseBtn");
+    const playIcon = document.getElementById("playIcon");
+    const pauseIcon = document.getElementById("pauseIcon");
+    const timeDisplay = document.getElementById("timeDisplay");
+    const speedSelect = document.getElementById("speedSelect");
+    const audioToggleBtn = document.getElementById("audioToggleBtn");
+    const modalLikeBtn = document.getElementById("modalLikeBtn");
+    const modalSaveBtn = document.getElementById("modalSaveBtn");
+
+    // Pre-seeded deterministic particle sets
+    const rainDrops = Array.from({ length: 85 }, (_, i) => ({
+      x: (i * 97) % 1000 / 1000,
+      y: (i * 53) % 1000 / 1000,
+      len: 14 + (i % 5) * 6,
+      speed: 0.75 + (i % 7) * 0.11
+    }));
+    const dustMotes = Array.from({ length: 42 }, (_, i) => ({
+      x: (i * 131) % 1000 / 1000,
+      y: (i * 71) % 1000 / 1000,
+      r: 1.4 + (i % 4) * 1.1,
+      spd: 0.015 + (i % 6) * 0.006,
+      phase: i * 0.9
+    }));
+    const cityLights = Array.from({ length: 28 }, (_, i) => ({
+      x: 0.34 + ((i * 67) % 60) / 100,
+      y: 0.56 + ((i * 37) % 28) / 100,
+      phase: i * 1.3
+    }));
+
+    function stopAmbientAudio() {
+      if (audioNodes) {
+        try {
+          audioNodes.gain.gain.setTargetAtTime(0, audioCtx.currentTime, 0.15);
+          setTimeout(() => {
+            try { audioNodes.osc1.stop(); audioNodes.osc2.stop(); } catch (_) {}
+          }, 260);
+        } catch (_) {}
+        audioNodes = null;
+      }
+    }
+
+    function startAmbientAudio(baseFreq) {
+      stopAmbientAudio();
+      if (!soundOn) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        const osc1 = audioCtx.createOscillator();
+        const osc2 = audioCtx.createOscillator();
+        const filter = audioCtx.createBiquadFilter();
+        const gain = audioCtx.createGain();
+        osc1.type = "sine";
+        osc2.type = "triangle";
+        osc1.frequency.value = baseFreq;
+        osc2.frequency.value = baseFreq * 1.5;
+        filter.type = "lowpass";
+        filter.frequency.value = 520;
+        gain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.045, audioCtx.currentTime + 0.5);
+        osc1.connect(filter);
+        osc2.connect(filter);
+        filter.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc1.start();
+        osc2.start();
+        audioNodes = { osc1, osc2, gain };
+      } catch (_) {}
+    }
+
+    function syncModalActionButtons() {
+      if (!currentVideo) return;
+      const isLiked = likedIds.has(currentVideo.id);
+      const isSaved = savedIds.has(currentVideo.id);
+      modalLikeBtn.textContent = isLiked ? "♥ পছন্দ হয়েছে" : "♡ পছন্দ";
+      modalLikeBtn.style.color = isLiked ? "#ef4444" : "var(--foreground)";
+      modalSaveBtn.textContent = isSaved ? "✓ সংরক্ষিত" : "সেভ করুন";
+    }
+
+    function resizeCanvas() {
+      const rect = canvas.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      if (rect.width > 0 && rect.height > 0) {
+        canvas.width = Math.round(rect.width * dpr);
+        canvas.height = Math.round(rect.height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+    }
+
+    function drawFrame(t) {
+      const w = canvas.getBoundingClientRect().width || 800;
+      const h = canvas.getBoundingClientRect().height || 450;
+      if (!currentVideo) return;
+
+      ctx.clearRect(0, 0, w, h);
+
+      // Gentle cinematic Ken Burns camera motion over the artwork poster
+      const zoom = 1.03 + 0.05 * (0.5 + 0.5 * Math.sin(t * 0.24));
+      const panX = Math.sin(t * 0.19) * w * 0.018;
+      const panY = Math.cos(t * 0.16) * h * 0.012;
+
+      if (posterImageObj.complete && posterImageObj.naturalWidth > 0) {
+        const iw = posterImageObj.naturalWidth;
+        const ih = posterImageObj.naturalHeight;
+        const scale = Math.max(w / iw, h / ih) * zoom;
+        const dw = iw * scale;
+        const dh = ih * scale;
+        ctx.drawImage(posterImageObj, (w - dw) / 2 + panX, (h - dh) / 2 + panY, dw, dh);
+      } else {
+        ctx.fillStyle = "#18181b";
+        ctx.fillRect(0, 0, w, h);
+      }
+
+      // Film-specific real-time animated overlay layers
+      const scene = currentVideo.scene;
+
+      if (scene === "lantern") {
+        // Pulsing warm lantern glow + twinkling river town lights + mist wisps
+        const glowR = w * (0.16 + 0.025 * Math.sin(t * 3.1));
+        const gx = w * 0.37 + panX;
+        const gy = h * 0.45 + panY;
+        const grad = ctx.createRadialGradient(gx, gy, 2, gx, gy, glowR);
+        grad.addColorStop(0, "rgba(255, 204, 92, 0.42)");
+        grad.addColorStop(0.5, "rgba(245, 158, 11, 0.14)");
+        grad.addColorStop(1, "rgba(245, 158, 11, 0)");
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, w, h);
+
+        cityLights.forEach((p) => {
+          const alpha = 0.25 + 0.55 * (0.5 + 0.5 * Math.sin(t * 2.4 + p.phase));
+          ctx.fillStyle = `rgba(255, 224, 130, ${alpha.toFixed(2)})`;
+          ctx.beginPath();
+          ctx.arc(p.x * w + panX, p.y * h + panY, 2.2, 0, Math.PI * 2);
+          ctx.fill();
+        });
+
+        // Drifting mist ribbons
+        for (let i = 0; i < 3; i++) {
+          const mx = ((t * (14 + i * 7) + i * 260) % (w + 320)) - 160;
+          const my = h * (0.64 + i * 0.09);
+          const mg = ctx.createRadialGradient(mx, my, 10, mx, my, 160);
+          mg.addColorStop(0, "rgba(220, 232, 240, 0.14)");
+          mg.addColorStop(1, "rgba(220, 232, 240, 0)");
+          ctx.fillStyle = mg;
+          ctx.fillRect(mx - 160, my - 60, 320, 120);
+        }
+      } else if (scene === "rain") {
+        // Slanting monsoon rain + glowing puddle ripples + tea steam
+        ctx.strokeStyle = "rgba(214, 232, 255, 0.46)";
+        ctx.lineWidth = 1.25;
+        ctx.beginPath();
+        rainDrops.forEach((d) => {
+          const ry = ((d.y + t * d.speed) % 1.1) - 0.05;
+          const rx = ((d.x - t * d.speed * 0.18 + 10) % 1.0);
+          const px = rx * w;
+          const py = ry * h;
+          ctx.moveTo(px, py);
+          ctx.lineTo(px - d.len * 0.25, py + d.len);
+        });
+        ctx.stroke();
+
+        // Warm puddle ripples
+        for (let i = 0; i < 5; i++) {
+          const phase = (t * 0.9 + i * 0.37) % 1;
+          const cx = w * (0.28 + i * 0.12);
+          const cy = h * (0.82 + (i % 2) * 0.05);
+          ctx.strokeStyle = `rgba(255, 210, 130, ${(1 - phase) * 0.45})`;
+          ctx.lineWidth = 1.2;
+          ctx.beginPath();
+          ctx.ellipse(cx, cy, 8 + phase * 30, 2.5 + phase * 8, 0, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+
+        // Rising gentle steam curls near tea stall
+        for (let i = 0; i < 4; i++) {
+          const sPhase = (t * 0.45 + i * 0.25) % 1;
+          const sx = w * 0.67 + Math.sin(t * 2 + i) * 12;
+          const sy = h * 0.62 - sPhase * 68;
+          ctx.fillStyle = `rgba(255, 245, 225, ${(1 - sPhase) * 0.22})`;
+          ctx.beginPath();
+          ctx.arc(sx, sy, 8 + sPhase * 16, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      } else if (scene === "ocean") {
+        // Shimmering sunrise sparkles + bobbing horizon gleam
+        for (let i = 0; i < 24; i++) {
+          const sx = w * (0.06 + (i * 0.039)) + Math.sin(t * 1.4 + i) * 10;
+          const sy = h * (0.58 + (i % 4) * 0.09);
+          const al = 0.2 + 0.55 * (0.5 + 0.5 * Math.sin(t * 3.2 + i * 1.7));
+          ctx.fillStyle = `rgba(255, 244, 214, ${al.toFixed(2)})`;
+          ctx.fillRect(sx, sy, 18 + (i % 3) * 8, 2);
+        }
+        // Soft sunrise glow pulse
+        const sg = ctx.createRadialGradient(w * 0.5, h * 0.34, 8, w * 0.5, h * 0.34, w * 0.45);
+        sg.addColorStop(0, `rgba(255, 200, 150, ${(0.12 + 0.06 * Math.sin(t)).toFixed(3)})`);
+        sg.addColorStop(1, "rgba(255, 200, 150, 0)");
+        ctx.fillStyle = sg;
+        ctx.fillRect(0, 0, w, h);
+      } else if (scene === "desert") {
+        // Golden dawn sun aura + drifting warm sand specks
+        const sunG = ctx.createRadialGradient(w * 0.63, h * 0.36, 4, w * 0.63, h * 0.36, w * 0.32);
+        sunG.addColorStop(0, `rgba(255, 238, 175, ${(0.28 + 0.08 * Math.sin(t * 1.6)).toFixed(2)})`);
+        sunG.addColorStop(1, "rgba(255, 200, 120, 0)");
+        ctx.fillStyle = sunG;
+        ctx.fillRect(0, 0, w, h);
+
+        dustMotes.forEach((m) => {
+          const mx = ((m.x + t * m.spd * 2.4) % 1.05) * w;
+          const my = (m.y * 0.65 + 0.25 + Math.sin(t + m.phase) * 0.025) * h;
+          ctx.fillStyle = "rgba(255, 232, 185, 0.42)";
+          ctx.beginPath();
+          ctx.arc(mx, my, m.r * 0.85, 0, Math.PI * 2);
+          ctx.fill();
+        });
+      } else if (scene === "gears") {
+        // Floating sunlit golden dust motes + rotating subtle brass clockwork ring
+        ctx.save();
+        ctx.translate(w * 0.22, h * 0.26);
+        const beamG = ctx.createLinearGradient(0, 0, w * 0.45, h * 0.6);
+        beamG.addColorStop(0, `rgba(255, 224, 145, ${(0.18 + 0.05 * Math.sin(t * 1.2)).toFixed(2)})`);
+        beamG.addColorStop(1, "rgba(255, 224, 145, 0)");
+        ctx.fillStyle = beamG;
+        ctx.beginPath();
+        ctx.moveTo(-20, 0);
+        ctx.lineTo(w * 0.16, -20);
+        ctx.lineTo(w * 0.56, h * 0.65);
+        ctx.lineTo(w * 0.22, h * 0.72);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+
+        dustMotes.forEach((m) => {
+          const mx = ((m.x + Math.sin(t * 0.4 + m.phase) * 0.04 + 1) % 1) * w;
+          const my = ((m.y - t * m.spd * 0.6 + 10) % 1) * h;
+          const alpha = 0.25 + 0.5 * (0.5 + 0.5 * Math.sin(t * 2 + m.phase));
+          ctx.fillStyle = `rgba(255, 232, 165, ${alpha.toFixed(2)})`;
+          ctx.beginPath();
+          ctx.arc(mx, my, m.r, 0, Math.PI * 2);
+          ctx.fill();
+        });
+      } else if (scene === "kinetic") {
+        // Smooth rotating kinetic ring & flowing silk wave accent
+        ctx.save();
+        ctx.strokeStyle = "rgba(255, 245, 225, 0.35)";
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        for (let x = 0; x <= w; x += 12) {
+          const y = h * 0.5 + Math.sin(x * 0.012 + t * 2.1) * 28 + Math.cos(x * 0.006 - t) * 14;
+          if (x === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+
+        // Orbiting brass dots
+        const ox = w * 0.5;
+        const oy = h * 0.46;
+        for (let i = 0; i < 4; i++) {
+          const ang = t * 0.9 + (i * Math.PI) / 2;
+          const px = ox + Math.cos(ang) * (w * 0.14);
+          const py = oy + Math.sin(ang) * (h * 0.18);
+          ctx.fillStyle = "rgba(218, 128, 86, 0.72)";
+          ctx.beginPath();
+          ctx.arc(px, py, 6, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+
+      // Subtle cinema vignette & animated frame corner indicator
+      const vig = ctx.createRadialGradient(w / 2, h / 2, w * 0.28, w / 2, h / 2, w * 0.7);
+      vig.addColorStop(0, "rgba(0,0,0,0)");
+      vig.addColorStop(1, "rgba(8,10,14,0.34)");
+      ctx.fillStyle = vig;
+      ctx.fillRect(0, 0, w, h);
+
+      // Subtle film grain pulse indicator when paused
+      if (!isPlaying) {
+        ctx.fillStyle = "rgba(8,10,14,0.28)";
+        ctx.fillRect(0, 0, w, h);
+        ctx.fillStyle = "rgba(245, 158, 11, 0.94)";
+        ctx.beginPath();
+        ctx.arc(w / 2, h / 2, 32, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = "#111827";
+        ctx.beginPath();
+        ctx.moveTo(w / 2 - 8, h / 2 - 12);
+        ctx.lineTo(w / 2 + 14, h / 2);
+        ctx.lineTo(w / 2 - 8, h / 2 + 12);
+        ctx.closePath();
+        ctx.fill();
+      }
+    }
+
+    function updatePlayerUI() {
+      if (!currentVideo) return;
+      const pct = (currentTimeSec / currentVideo.durationSec) * 100;
+      scrubber.value = Math.min(100, Math.max(0, pct));
+      timeDisplay.textContent = `${formatTime(currentTimeSec)} / ${currentVideo.durationLabel}`;
+      playIcon.classList.toggle("hidden", isPlaying);
+      pauseIcon.classList.toggle("hidden", !isPlaying);
+    }
+
+    function tick(nowMs) {
+      if (!currentVideo) return;
+      const dt = Math.min(0.1, (nowMs - lastFrameMs) / 1000);
+      lastFrameMs = nowMs;
+      if (isPlaying) {
+        currentTimeSec += dt * playbackSpeed;
+        if (currentTimeSec >= currentVideo.durationSec) {
+          currentTimeSec = 0;
+        }
+        updatePlayerUI();
+      }
+      drawFrame(currentTimeSec);
+      rafId = requestAnimationFrame(tick);
+    }
+
+    function openPlayer(videoId) {
+      const vid = VIDEOS.find((v) => v.id === videoId);
+      if (!vid) return;
+      currentVideo = vid;
+      currentTimeSec = 0;
+      isPlaying = true;
+
+      posterImageObj = new Image();
+      posterImageObj.src = vid.poster;
+
+      document.getElementById("modalTitle").textContent = vid.title;
+      document.getElementById("modalBadge").textContent = vid.category;
+      document.getElementById("modalMeta").textContent = `${vid.viewsLabel} · প্রকাশিত ${vid.year} · দৈর্ঘ্য ${vid.durationLabel}`;
+      document.getElementById("modalDesc").textContent = vid.fullDesc;
+      document.getElementById("modalTools").innerHTML = vid.tools.map((t) =>
+        `<span class="px-2.5 py-1 rounded border border-[var(--border)] bg-[var(--background)] text-xs text-[var(--muted-foreground)]">${t}</span>`
+      ).join("");
+
+      syncModalActionButtons();
+      playerModal.classList.remove("hidden");
+      document.body.style.overflow = "hidden";
+
+      resizeCanvas();
+      updatePlayerUI();
+      if (soundOn) startAmbientAudio(vid.baseFreq);
+
+      cancelAnimationFrame(rafId);
+      lastFrameMs = performance.now();
+      rafId = requestAnimationFrame(tick);
+    }
+
+    function closePlayer() {
+      isPlaying = false;
+      cancelAnimationFrame(rafId);
+      stopAmbientAudio();
+      playerModal.classList.add("hidden");
+      document.body.style.overflow = "";
+      currentVideo = null;
+    }
+
+    function togglePlay() {
+      if (!currentVideo) return;
+      isPlaying = !isPlaying;
+      updatePlayerUI();
+      if (!isPlaying) stopAmbientAudio();
+      else if (soundOn) startAmbientAudio(currentVideo.baseFreq);
+    }
+
+    document.getElementById("heroPlayBtn").addEventListener("click", () => openPlayer("river-city"));
+    document.getElementById("heroPosterBtn").addEventListener("click", () => openPlayer("river-city"));
+    document.getElementById("closeModalBtn").addEventListener("click", closePlayer);
+    document.getElementById("modalBackdrop").addEventListener("click", closePlayer);
+    playPauseBtn.addEventListener("click", togglePlay);
+    canvas.addEventListener("click", togglePlay);
+
+    scrubber.addEventListener("input", (e) => {
+      if (!currentVideo) return;
+      currentTimeSec = (parseFloat(e.target.value) / 100) * currentVideo.durationSec;
+      updatePlayerUI();
+      drawFrame(currentTimeSec);
+    });
+
+    speedSelect.addEventListener("change", (e) => {
+      playbackSpeed = parseFloat(e.target.value);
+    });
+
+    audioToggleBtn.addEventListener("click", () => {
+      soundOn = !soundOn;
+      audioToggleBtn.textContent = soundOn ? "🔊 সাউন্ড অন" : "🔇 সাউন্ড অফ";
+      if (soundOn && currentVideo && isPlaying) startAmbientAudio(currentVideo.baseFreq);
+      else stopAmbientAudio();
+    });
+
+    modalLikeBtn.addEventListener("click", () => {
+      if (!currentVideo) return;
+      if (likedIds.has(currentVideo.id)) likedIds.delete(currentVideo.id);
+      else { likedIds.add(currentVideo.id); showToast("ভিডিওটি পছন্দের তালিকায় যোগ হয়েছে"); }
+      persistSets();
+      syncModalActionButtons();
+      renderVideos();
+    });
+
+    modalSaveBtn.addEventListener("click", () => {
+      if (!currentVideo) return;
+      if (savedIds.has(currentVideo.id)) { savedIds.delete(currentVideo.id); showToast("সংরক্ষিত তালিকা থেকে সরানো হয়েছে"); }
+      else { savedIds.add(currentVideo.id); showToast("ভিডিওটি সংরক্ষণ করা হয়েছে"); }
+      persistSets();
+      syncModalActionButtons();
+      renderVideos();
+    });
+
+    document.getElementById("modalShareBtn").addEventListener("click", () => {
+      if (!currentVideo) return;
+      const text = `${currentVideo.title} — Abir Mahmud এনিমেশন স্টুডিও`;
+      if (navigator.clipboard) navigator.clipboard.writeText(text).catch(() => {});
+      showToast("ভিডিওর তথ্য কপি করা হয়েছে!");
+    });
+
+    document.getElementById("nextVideoBtn").addEventListener("click", () => {
+      if (!currentVideo) return;
+      const idx = VIDEOS.findIndex((v) => v.id === currentVideo.id);
+      const next = VIDEOS[(idx + 1) % VIDEOS.length];
+      openPlayer(next.id);
+    });
+
+    window.addEventListener("resize", () => {
+      if (currentVideo) resizeCanvas();
+    });
+
+    window.addEventListener("keydown", (e) => {
+      if (!currentVideo) return;
+      if (e.key === "Escape") closePlayer();
+      else if (e.key === " " && e.target.tagName !== "INPUT" && e.target.tagName !== "TEXTAREA") {
+        e.preventDefault();
+        togglePlay();
+      } else if (e.key === "ArrowRight") {
+        currentTimeSec = Math.min(currentVideo.durationSec, currentTimeSec + 5);
+        updatePlayerUI();
+      } else if (e.key === "ArrowLeft") {
+        currentTimeSec = Math.max(0, currentTimeSec - 5);
+        updatePlayerUI();
+      }
+    });
+
+    // Initial render
+    renderVideos();
+  </script>
+</body>
+</html>
